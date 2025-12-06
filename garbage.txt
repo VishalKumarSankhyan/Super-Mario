@@ -1,0 +1,348 @@
+
+
+    // Assumptions:
+    // - mario.position = { x, y } (top-left)
+    // - mario.width, mario.height
+    // - mario.velocity = { x, y }
+    // - gravity runs elsewhere (applied when !mario.onGround)
+    // - dt not used here; adapt velocities if you use delta-time
+    // - platform has position {x,y}, width, height
+    // - horizontal speed examples were 3/-3 in your code
+
+    // platforms.forEach(platform => {
+    //     // AABB for mario (current)
+    //     const mLeft = mario.position.x;
+    //     const mTop = mario.position.y;
+    //     const mRight = mLeft + mario.width;
+    //     const mBottom = mTop + mario.height;
+
+    //     // AABB for platform
+    //     const pLeft = platform.position.x;
+    //     const pTop = platform.position.y;
+    //     const pRight = pLeft + platform.width;
+    //     const pBottom = pTop + platform.height;
+
+    //     // Quick reject: not overlapping at all
+    //     // if (mRight <= pLeft || mLeft >= pRight || mBottom <= pTop || mTop >= pBottom) {
+    //     //     // no intersection
+    //     //     return;
+    //     // }
+
+    //     // They overlap — compute overlap on both axes
+    //     const overlapX = Math.min(mRight, pRight) - Math.max(mLeft, pLeft); // positive
+    //     const overlapY = Math.min(mBottom, pBottom) - Math.max(mTop, pTop); // positive
+
+    //     // Resolve along the smaller overlap axis (least penetration)
+    //     // if (overlapX < overlapY) {
+    //     //     // Horizontal resolution: push left or right
+    //     //     if (mRight - pLeft > pRight - mLeft) {
+    //     //         // More overlap on right side -> push Mario to the right
+    //     //         // Mario is to left of platform's right edge => move mario to platform's right
+    //     //         mario.position.x = pRight;
+    //     //     } else {
+    //     //         // Push Mario to left of platform
+    //     //         mario.position.x = pLeft - mario.width;
+    //     //     }
+    //     //     // Stop horizontal motion into the platform
+    //     //     if ((mario.velocity.x > 0 && mario.position.x === pLeft - mario.width) ||
+    //     //         (mario.velocity.x < 0 && mario.position.x === pRight)) {
+    //     //         mario.velocity.x = 0;
+    //     //     }
+    //     // } 
+
+
+    //     if (mBottom <= pTop && mBottom + mario.velocity.y >= pTop && mRight >= pLeft && mLeft <= pRight) {
+    //         mario.velocity.y = 0;
+    //     }
+
+
+    //     // else if (overlapX < overlapY) {
+    //     //     // Horizontal resolution: push left or right
+    //     //     if (mario.position.x + mario.width / 2 < platform.position.x + platform.width / 2) {
+    //     //         // Mario is on the left side -> push to left
+    //     //         mario.position.x = pLeft - mario.width;
+    //     //         // stop horizontal motion into platform only
+    //     //         if (mario.velocity.x > 0) mario.velocity.x = 0;
+    //     //     } else {
+    //     //         // push to platform right side
+    //     //         mario.position.x = pRight;
+    //     //         if (mario.velocity.x < 0) mario.velocity.x = 0;
+    //     //     }
+
+    //     //     // IMPORTANT: do NOT change vertical velocity or onGround here.
+    //     //     // This prevents horizontal collisions from blocking jumps.
+    //     // }
+    //     // else {
+    //     //     // Vertical resolution: push up or down
+    //     //     // Special: if you want one-way platforms (only land from above), require previous bottom <= pTop
+    //     //     // We'll check a simple 'coming from above' condition using vertical velocity
+    //     //     const wasFalling = mario.velocity.y >= 0;
+
+    //     //     if (mTop < pTop && wasFalling) {
+    //     //         // Mario is above platform and falling -> land on top
+    //     //         mario.position.y = pTop - mario.height;
+    //     //         mario.velocity.y = 0;
+    //     //         mario.onGround = true; // useful for jumping logic
+    //     //     } else {
+    //     //         // Mario came from below (hit underside) or moving up -> push down
+    //     //         mario.position.y = pBottom;
+    //     //         // If Mario was moving upward, zero upward velocity so he doesn't keep intersecting
+    //     //         if (mario.velocity.y < 0) mario.velocity.y = 0;
+    //     //         // not on ground
+    //     //         mario.onGround = false;
+    //     //     }
+    //     // }
+    // });
+
+
+
+    // platforms.forEach(platform => {
+    //     let marioTop = mario.position.y;
+    //     let marioBottom = marioTop + mario.height;
+    //     let marioLeft = mario.position.x;
+    //     let marioRight = marioLeft + mario.width;
+
+
+    //     let platformTop = platform.position.y;
+    //     let platformBottom = platformTop + platform.height;
+    //     let platformLeft = platform.position.x;
+    //     let platformRight = platformLeft + platform.width;
+
+
+    //     if(marioBottom <= platformTop
+    //         && marioBottom + mario.velocity.y >= platformTop
+    //         && marioRight >= platformLeft
+    //         && marioLeft <= platformRight
+    //     ){
+    //         mario.velocity.y = 0;
+    //     }
+    // })
+
+
+
+
+
+    // for (let platform of platforms) {
+    //     if (((mario.position.y + mario.height) <= platform.position.y) && (mario.position.y + mario.height + mario.velocity.y >= platform.position.y) && ((mario.position.x + mario.width) >= platform.position.x) && (mario.position.x <= (platform.position.x + platform.width))) {
+    //         mario.velocity.y = 0;
+    //     }
+    // }
+
+    // platforms.forEach(platform => {
+    //     let marioTopY = mario.position.y;
+    //     let marioBottomY = marioTopY + mario.height;
+    //     let marioLeftX = mario.position.x;
+    //     let marioRightX = marioLeftX + mario.width;
+
+
+    //     let platformTopY = platform.position.y;
+    //     let platformBottomY = platformTopY + platform.height;
+    //     let platformLeftX = platform.position.x;
+    //     let platformRightX = platformLeftX + platform.width;
+
+
+
+    //     if ((marioBottomY >= platformTopY)
+    //         && (marioBottomY <= platformTopY + 10)
+
+    //         && (marioBottomY + mario.velocity.y >= platformTopY)
+
+    //         && ((marioRightX - 10) >= platformLeftX) // left check
+    //         && (marioLeftX <= platformRightX) // right check
+    //     ) {
+    //         mario.velocity.y = 0;
+    //         mario.position.y = platformTopY - mario.height;
+    //     }
+
+    //     else if (
+
+    //         ((marioRightX - 10) >= platformLeftX) // left check
+    //         && (marioLeftX <= platformRightX) // right check
+    //     ) {
+    //         mario.velocity.x = 0;
+    //     }
+    // })
+
+
+    // platforms.forEach(platform => {
+    //     let collision = checkCollision(mario, platform);
+
+    //     // console.log(collision)
+    //     if (collision.isTrue) {
+    //         if (collision.type == 'top') {
+    //             mario.velocity.y = 0;
+    //         } else if (collision.type == 'left') {
+    //             if (mario.velocity.x === 3)
+    //                 mario.velocity.x = 0;
+    //         } else if (collision.type == 'right') {
+    //             if (mario.velocity.x === -3)
+    //                 mario.velocity.x = 0;
+    //         }
+    //     }
+    // })
+
+
+
+    // --- Collision: predictive AABB per-platform (landing, head-bump, side collisions) ---
+    // platforms.forEach(platform => {
+    //     // current and next positions for Mario
+    //     const nextX = mario.position.x + mario.velocity.x;
+    //     const nextY = mario.position.y + mario.velocity.y;
+
+    //     const marioTop = mario.position.y;
+    //     const marioBottom = mario.position.y + mario.height;
+    //     const marioLeft = mario.position.x;
+    //     const marioRight = mario.position.x + mario.width;
+
+    //     const nextTop = nextY;
+    //     const nextBottom = nextY + mario.height;
+    //     const nextLeft = nextX;
+    //     const nextRight = nextX + mario.width;
+
+    //     const platTop = platform.position.y;
+    //     const platBottom = platform.position.y + platform.height;
+    //     const platLeft = platform.position.x;
+    //     const platRight = platform.position.x + platform.width;
+
+    //     // --- Landing on top of a platform ---
+    //     // Mario currently above platform and next frame would penetrate it vertically,
+    //     // and horizontally overlaps the platform.
+    //     if (marioBottom <= platTop && nextBottom >= platTop && (nextRight > platLeft) && (nextLeft < platRight)) {
+    //         mario.velocity.y = 0;
+    //         mario.position.y = platTop - mario.height;
+    //     }
+
+    //     // --- Hitting bottom of platform (head bump) ---
+    //     if (marioTop >= platBottom && nextTop <= platBottom && (nextRight > platLeft) && (nextLeft < platRight)) {
+    //         mario.velocity.y = 0;
+    //         // slightly place Mario below the platform so he doesn't stick
+    //         mario.position.y = platBottom + 1;
+    //     }
+
+    //     // --- Running into LEFT side of platform (Mario coming from left, hitting platform's left edge) ---
+    //     if (marioRight <= platLeft && nextRight >= platLeft && (nextBottom > platTop) && (nextTop < platBottom)) {
+    //         // Snap Mario to the left of platform and stop horizontal movement
+    //         mario.position.x = platLeft - mario.width;
+    //         mario.velocity.x = 0;
+    //     }
+
+    //     // --- Running into RIGHT side of platform (Mario coming from right, hitting platform's right edge) ---
+    //     if (marioLeft >= platRight && nextLeft <= platRight && (nextBottom > platTop) && (nextTop < platBottom)) {
+    //         mario.position.x = platRight;
+    //         mario.velocity.x = 0;
+    //     }
+    // });
+
+
+    // bricksList.forEach(brickInnerList => {
+
+    //     brickInnerList.brickList.forEach(brick => {
+    //         // const marioTop = mario.position.y;
+    //         // const marioBottom = mario.position.y + mario.height;
+    //         // const marioLeft = mario.position.x;
+    //         // const marioRight = mario.position.x + mario.width;
+
+
+    //         // const brickTop = brick.y;
+    //         // const brickBottom = brick.y + brick.height;
+    //         // const brickLeft = brick.x;
+    //         // const brickRight = brick.x + brick.width;
+
+    //         // if ((marioBottom <= brickTop)
+    //         //     && (marioBottom + mario.velocity.y >= brickTop)
+    //         //     && ((marioRight - 10) >= brickLeft) // left check
+    //         //     && (marioLeft <= brickRight) // right check
+    //         // ) {
+    //         //     mario.velocity.y = 0;
+    //         // }
+
+    //         let collision = checkCollision(mario, brick);
+
+    //         if (collision.isTrue) {
+    //             if (collision.type == 'top') {
+    //                 mario.velocity.y = 0;
+    //             } else if (collision.type == 'left') {
+    //                 if (mario.velocity.x === 3)
+    //                     mario.velocity.x = 0;
+    //             } else if (collision.type == 'right') {
+    //                 if (mario.velocity.x === -3)
+    //                     mario.velocity.x = 0;
+    //             }
+    //         }
+
+    //         //     if ((marioBottom >= brickTop)
+    //         //     && (marioBottom <= brickTop + 10)
+
+    //         //    && (marioBottom + mario.velocity.y >= brickTop)
+
+    //         //     && ((marioRight - 10) >= brickLeft) // left check
+    //         //     && (marioLeft <= brickRight) // right check
+    //         // ) {
+    //         //     mario.velocity.y = 0;
+    //         //     mario.position.y = brickTop - mario.height;
+    //         // }
+
+    //         // })
+
+    //     })
+    // })
+
+
+
+    // obstaclesList.forEach(obstaclesInnerList => {
+    //     obstaclesInnerList.brickList.forEach(brick => {
+    //         const marioTop = mario.position.y;
+    //         const marioBottom = mario.position.y + mario.height;
+    //         const marioLeft = mario.position.x;
+    //         const marioRight = mario.position.x + mario.width;
+
+
+    //         const brickTop = brick.y;
+    //         const brickBottom = brick.y + brick.height;
+    //         const brickLeft = brick.x;
+    //         const brickRight = brick.x + brick.width;
+
+    //         if ((marioBottom <= brickTop)
+    //             && (marioBottom + mario.velocity.y >= brickTop)
+    //             && ((marioRight - 10) >= brickLeft) // left check
+    //             && (marioLeft <= brickRight) // right check
+    //         ) {
+    //             mario.velocity.y = 0;
+    //         }
+
+    //     })
+    // })
+
+
+
+
+    // right
+    //  if(keys.right.pressed){
+    //     mario.velocity.x = -5;
+    // }else{
+    //     mario.velocity.x = 0;
+    // }
+
+
+    // check collision of platform and mario
+
+    //console.log(mario.position.y + mario.height + ",  " + ground1.y)
+
+    // if (((mario.position.y + mario.height) <= ground1.position.y) && (mario.position.y + mario.height + mario.velocity.y >= ground1.position.y) && ((mario.position.x + mario.width) >= ground1.position.x) && (mario.position.x <= (ground1.position.x + ground1.width))) {
+    //     mario.velocity.y = 0;
+    // }
+
+    // if ((mario.position.y + mario.height) <= ground1.y
+    //     && mario.position.y + mario.height + mario.velocity.y >= ground1.y
+    //     && (mario.position.x + mario.width >= ground1.x)
+    //     && (mario.position.x <= (ground1.x + ground1.width))) {
+
+    //     mario.velocity.y = 0;
+    //     // mario.position.y = ground1.y - mario.height;
+    // }
+
+
+
+
+
+
